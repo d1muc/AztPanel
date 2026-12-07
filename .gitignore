@@ -40,4 +40,7 @@ CLAUDE.md
 # Misc
 *.tmp
 *.temp
-.cache/.gitignore
+.cache/
+
+# Self-ignore
+.gitignore
