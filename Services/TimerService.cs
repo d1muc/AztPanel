@@ -6,24 +6,48 @@ namespace AztPanel.Services;
 public sealed class TimerService : INotifyPropertyChanged, IDisposable
 {
     private readonly System.Timers.Timer _timer;
-    private TimeSpan _elapsed;
+    private TimeSpan _remaining;
+    private TimeSpan _timeLimit;
     private bool _isRunning;
 
-    public TimeSpan Elapsed
+    public TimeSpan Remaining
     {
-        get => _elapsed;
+        get => _remaining;
         private set
         {
-            if (_elapsed != value)
+            if (_remaining != value)
             {
-                _elapsed = value;
+                _remaining = value;
                 OnPropertyChanged();
-                OnPropertyChanged(nameof(ElapsedDisplay));
+                OnPropertyChanged(nameof(RemainingDisplay));
+                OnPropertyChanged(nameof(Progress));
             }
         }
     }
 
-    public string ElapsedDisplay => _elapsed.ToString(@"mm\:ss\.ff");
+    public TimeSpan TimeLimit
+    {
+        get => _timeLimit;
+        set
+        {
+            if (_timeLimit != value)
+            {
+                _timeLimit = value;
+                if (!IsRunning)
+                {
+                    Remaining = value;
+                }
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(Progress));
+            }
+        }
+    }
+
+    public string RemainingDisplay => _remaining.ToString(@"mm\:ss\.ff");
+
+    public double Progress => _timeLimit > TimeSpan.Zero
+        ? 1.0 - (_remaining.TotalSeconds / _timeLimit.TotalSeconds)
+        : 0.0;
 
     public bool IsRunning
     {
@@ -43,11 +67,13 @@ public sealed class TimerService : INotifyPropertyChanged, IDisposable
         _timer = new System.Timers.Timer(10);
         _timer.Elapsed += OnTimerElapsed;
         _timer.AutoReset = true;
+        _timeLimit = TimeSpan.FromMinutes(3);
+        _remaining = _timeLimit;
     }
 
     public void Start()
     {
-        if (!IsRunning)
+        if (!IsRunning && Remaining > TimeSpan.Zero)
         {
             IsRunning = true;
             _timer.Start();
@@ -66,12 +92,26 @@ public sealed class TimerService : INotifyPropertyChanged, IDisposable
     public void Reset()
     {
         Stop();
-        Elapsed = TimeSpan.Zero;
+        Remaining = TimeLimit;
+    }
+
+    public void SetTimeLimit(TimeSpan timeLimit)
+    {
+        TimeLimit = timeLimit;
     }
 
     private void OnTimerElapsed(object? sender, System.Timers.ElapsedEventArgs e)
     {
-        Elapsed = Elapsed.Add(TimeSpan.FromMilliseconds(10));
+        var newRemaining = Remaining - TimeSpan.FromMilliseconds(10);
+        if (newRemaining <= TimeSpan.Zero)
+        {
+            Remaining = TimeSpan.Zero;
+            Stop();
+        }
+        else
+        {
+            Remaining = newRemaining;
+        }
     }
 
     public void Dispose()

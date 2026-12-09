@@ -1,3 +1,4 @@
+using AztPanel.Models;
 using AztPanel.Services;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -9,11 +10,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
 {
     private readonly ScoreService _scoreService;
     private readonly TimerService _timerService;
+    private readonly FightService _fightService;
 
-    public MainViewModel(ScoreService scoreService, TimerService timerService)
+    public MainViewModel(ScoreService scoreService, TimerService timerService, FightService fightService)
     {
         _scoreService = scoreService;
         _timerService = timerService;
+        _fightService = fightService;
 
         _scoreService.PropertyChanged += (_, _) => OnPropertyChanged(nameof(RedScore));
         _scoreService.PropertyChanged += (_, e) =>
@@ -22,25 +25,57 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 OnPropertyChanged(nameof(BlueScore));
         };
         _timerService.PropertyChanged += (_, _) => OnPropertyChanged(nameof(TimerDisplay));
+        _fightService.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(FightService.CurrentIndex) ||
+                e.PropertyName == nameof(FightService.CurrentFight) ||
+                e.PropertyName == nameof(FightService.CanGoPrevious) ||
+                e.PropertyName == nameof(FightService.CanGoNext))
+            {
+                OnPropertyChanged(nameof(CurrentFightNumber));
+                OnPropertyChanged(nameof(CanGoPrevious));
+                OnPropertyChanged(nameof(CanGoNext));
+                OnPropertyChanged(nameof(FightCount));
+                SyncFromCurrentFight();
+            }
+        };
 
         AddRedCommand = new RelayCommand<int>(AddRed);
         AddBlueCommand = new RelayCommand<int>(AddBlue);
         StartTimerCommand = new RelayCommand(StartTimer);
         StopTimerCommand = new RelayCommand(StopTimer);
         ResetTimerCommand = new RelayCommand(ResetTimer);
+        ResetScoresCommand = new RelayCommand(ResetScores);
         ResetAllCommand = new RelayCommand(ResetAll);
+        PreviousFightCommand = new RelayCommand(PreviousFight, () => CanGoPrevious);
+        NextFightCommand = new RelayCommand(NextFight, () => CanGoNext);
+        GoToFightCommand = new RelayCommand<int>(GoToFight);
+        NewFightCommand = new RelayCommand(NewFight);
+        SetTimeLimitCommand = new RelayCommand(SetTimeLimitFromInput);
+
+        SyncFromCurrentFight();
     }
 
     public int RedScore => _scoreService.RedScore;
     public int BlueScore => _scoreService.BlueScore;
-    public string TimerDisplay => _timerService.ElapsedDisplay;
+    public string TimerDisplay => _timerService.RemainingDisplay;
+    public int CurrentFightNumber => _fightService.CurrentFight?.Number ?? 0;
+    public int FightCount => _fightService.Fights.Count;
+    public bool CanGoPrevious => _fightService.CanGoPrevious;
+    public bool CanGoNext => _fightService.CanGoNext;
 
     public ICommand AddRedCommand { get; }
     public ICommand AddBlueCommand { get; }
     public ICommand StartTimerCommand { get; }
     public ICommand StopTimerCommand { get; }
     public ICommand ResetTimerCommand { get; }
+    public ICommand ResetScoresCommand { get; }
     public ICommand ResetAllCommand { get; }
+    public ICommand PreviousFightCommand { get; }
+    public ICommand NextFightCommand { get; }
+    public ICommand GoToFightCommand { get; }
+    public ICommand NewFightCommand { get; }
+    public ICommand SetTimeLimitCommand { get; }
 
     public void AddRed(int points) => _scoreService.AddRed(points);
     public void AddBlue(int points) => _scoreService.AddBlue(points);
@@ -48,12 +83,79 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public void StartTimer() => _timerService.Start();
     public void StopTimer() => _timerService.Stop();
     public void ResetTimer() => _timerService.Reset();
-    public void ResetScores() => _scoreService.Reset();
+
+    public void ResetScores()
+    {
+        _scoreService.Reset();
+        SyncToCurrentFight();
+    }
 
     public void ResetAll()
     {
         _scoreService.Reset();
         _timerService.Reset();
+        SyncToCurrentFight();
+    }
+
+    public void PreviousFight()
+    {
+        SyncToCurrentFight();
+        _fightService.GoToPrevious();
+    }
+
+    public void NextFight()
+    {
+        SyncToCurrentFight();
+        _fightService.GoToNext();
+    }
+
+    public void GoToFight(int fightNumber)
+    {
+        SyncToCurrentFight();
+        _fightService.GoToFight(fightNumber);
+    }
+
+    public void NewFight()
+    {
+        SyncToCurrentFight();
+        _fightService.CreateNewFight();
+    }
+
+    public void SetTimeLimitFromInput()
+    {
+        // This is called from UI click handler which parses the input
+    }
+
+    internal void SetTimeLimit(TimeSpan timeLimit)
+    {
+        _timerService.SetTimeLimit(timeLimit);
+        SyncToCurrentFight();
+    }
+
+    private void SyncFromCurrentFight()
+    {
+        var fight = _fightService.CurrentFight;
+        if (fight != null)
+        {
+            _scoreService.RedName = fight.Red.Name;
+            _scoreService.BlueName = fight.Blue.Name;
+            _scoreService.SetRedScore(fight.Red.Score);
+            _scoreService.SetBlueScore(fight.Blue.Score);
+            _timerService.SetTimeLimit(fight.Red.TimeLimit);
+        }
+    }
+
+    private void SyncToCurrentFight()
+    {
+        var fight = _fightService.CurrentFight;
+        if (fight != null)
+        {
+            fight.Red.Name = _scoreService.RedName;
+            fight.Blue.Name = _scoreService.BlueName;
+            fight.Red.Score = _scoreService.RedScore;
+            fight.Blue.Score = _scoreService.BlueScore;
+            fight.Red.TimeLimit = _timerService.TimeLimit;
+        }
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;

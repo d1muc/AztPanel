@@ -23,6 +23,7 @@ public partial class App : Application
     {
         services.AddSingleton<ScoreService>();
         services.AddSingleton<TimerService>();
+        services.AddSingleton<FightService>();
         services.AddSingleton<MainViewModel>();
         services.AddSingleton<DisplayViewModel>();
     }

@@ -64,6 +64,9 @@ public sealed class ScoreService : INotifyPropertyChanged
     public void AddRed(int points) => RedScore += points;
     public void AddBlue(int points) => BlueScore += points;
 
+    public void SetRedScore(int score) => RedScore = score;
+    public void SetBlueScore(int score) => BlueScore = score;
+
     public void Reset()
     {
         RedScore = 0;

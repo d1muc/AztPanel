@@ -32,7 +32,7 @@ public sealed class DisplayViewModel : INotifyPropertyChanged
     public int BlueScore => _scoreService.BlueScore;
     public string RedName => _scoreService.RedName;
     public string BlueName => _scoreService.BlueName;
-    public string TimerDisplay => _timerService.ElapsedDisplay;
+    public string TimerDisplay => _timerService.RemainingDisplay;
 
     public event PropertyChangedEventHandler? PropertyChanged;
 

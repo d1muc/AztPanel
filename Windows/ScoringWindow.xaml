@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="AztPanel - Scoring" Height="720" Width="1200"
+        Title="AztPanel - Scoring" Height="800" Width="1200"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource Bg0Brush}"
         FontFamily="{StaticResource FontUI}">
@@ -47,6 +47,15 @@
                 <Setter Property="Foreground" Value="#FFFFFF" />
             </Style>
 
+            <!-- Nav Button Style -->
+            <Style x:Key="NavButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="600" />
+                <Setter Property="Padding" Value="16,8" />
+                <Setter Property="MinWidth" Value="50" />
+                <Setter Property="MinHeight" Value="50" />
+            </Style>
+
             <!-- Panel Style -->
             <Style x:Key="PanelStyle" TargetType="Border">
                 <Setter Property="Background" Value="{StaticResource Bg1Brush}" />
@@ -55,11 +64,46 @@
                 <Setter Property="CornerRadius" Value="{StaticResource RadiusPanel}" />
                 <Setter Property="Padding" Value="24" />
             </Style>
+
+            <!-- Input Style -->
+            <Style x:Key="InputStyle" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Padding" Value="12,8" />
+                <Setter Property="Background" Value="{StaticResource Bg0Brush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource Fg0Brush}" />
+                <Setter Property="CaretBrush" Value="{StaticResource Fg0Brush}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border x:Name="Border"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="{StaticResource RadiusControl}"
+                                    Padding="{TemplateBinding Padding}"
+                                    SnapsToDevicePixels="True">
+                                <ScrollViewer x:Name="PART_ContentHost" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource Fg2Brush}" />
+                                </Trigger>
+                                <Trigger Property="IsFocused" Value="True">
+                                    <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource RedAccentBrush}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </Window.Resources>
 
     <Grid Margin="24">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
@@ -69,7 +113,7 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <!-- Timer Section -->
+        <!-- Fight Navigation Bar -->
         <Border Grid.Row="0" Grid.ColumnSpan="2"
                 Style="{StaticResource PanelStyle}"
                 Margin="0,0,0,16"
@@ -79,28 +123,158 @@
                     <BeginStoryboard Storyboard="{StaticResource FadeInAnimation}" />
                 </EventTrigger>
             </Border.Triggers>
-            <TextBlock x:Name="TimerDisplay"
-                       Text="{Binding TimerDisplay, FallbackValue=00:00.00}"
-                       FontSize="40"
-                       FontWeight="600"
-                       Foreground="{StaticResource Fg0Brush}"
-                       FontFamily="{StaticResource FontMono}"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Center"
-                       Padding="16" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Previous Fight Button -->
+                <Button Grid.Column="0"
+                        Style="{StaticResource NavButtonStyle}"
+                        Command="{Binding PreviousFightCommand}"
+                        Content="←"
+                        ToolTip="Previous Fight" />
+
+                <!-- Fight Info Center -->
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="FIGHT"
+                               FontSize="14"
+                               FontWeight="600"
+                               Foreground="{StaticResource Fg1Brush}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0" />
+                    <TextBlock x:Name="CurrentFightNumber"
+                               Text="{Binding CurrentFightNumber, FallbackValue=1}"
+                               FontSize="28"
+                               FontWeight="700"
+                               Foreground="{StaticResource Fg0Brush}"
+                               FontFamily="{StaticResource FontMono}"
+                               VerticalAlignment="Center"
+                               MinWidth="60"
+                               TextAlignment="Center" />
+                    <TextBlock Text=" / "
+                               FontSize="18"
+                               FontWeight="500"
+                               Foreground="{StaticResource Fg1Brush}"
+                               VerticalAlignment="Center"
+                               Margin="8,0" />
+                    <TextBlock x:Name="TotalFights"
+                               Text="{Binding FightCount, FallbackValue=1}"
+                               FontSize="18"
+                               FontWeight="500"
+                               Foreground="{StaticResource Fg1Brush}"
+                               FontFamily="{StaticResource FontMono}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+
+                <!-- Next Fight & Go To Fight -->
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <TextBox x:Name="GoToFightInput"
+                             Style="{StaticResource InputStyle}"
+                             Width="80"
+                             TextAlignment="Center"
+                             VerticalAlignment="Center"
+                             ToolTip="Enter fight number"
+                             KeyDown="GoToFightInput_KeyDown" />
+                    <Button Style="{StaticResource NavButtonStyle}"
+                            Command="{Binding NextFightCommand}"
+                            Content="→"
+                            ToolTip="Next Fight"
+                            Margin="8,0,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Timer & Settings Section -->
+        <Border Grid.Row="1" Grid.ColumnSpan="2"
+                Style="{StaticResource PanelStyle}"
+                Margin="0,0,0,16"
+                HorizontalAlignment="Stretch">
+            <Border.Triggers>
+                <EventTrigger RoutedEvent="Border.Loaded">
+                    <BeginStoryboard Storyboard="{StaticResource FadeInAnimation}" />
+                </EventTrigger>
+            </Border.Triggers>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Timer Display -->
+                <TextBlock Grid.Row="0" x:Name="TimerDisplay"
+                           Text="{Binding TimerDisplay, FallbackValue=00:00.00}"
+                           FontSize="48"
+                           FontWeight="600"
+                           Foreground="{StaticResource Fg0Brush}"
+                           FontFamily="{StaticResource FontMono}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Padding="16" />
+
+                <!-- Time Limit Input -->
+                <StackPanel Grid.Row="1"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0,12,0,0">
+                    <TextBlock Text="Time Limit:"
+                               FontSize="14"
+                               FontWeight="500"
+                               Foreground="{StaticResource Fg1Brush}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,12,0" />
+                    <TextBox x:Name="MinutesInput"
+                             Style="{StaticResource InputStyle}"
+                             Width="60"
+                             Text="3"
+                             TextAlignment="Center"
+                             VerticalAlignment="Center"
+                             ToolTip="Minutes"
+                             KeyDown="TimeLimitInput_KeyDown" />
+                    <TextBlock Text=":"
+                               FontSize="16"
+                               FontWeight="600"
+                               Foreground="{StaticResource Fg1Brush}"
+                               VerticalAlignment="Center"
+                               Margin="4,0" />
+                    <TextBox x:Name="SecondsInput"
+                             Style="{StaticResource InputStyle}"
+                             Width="60"
+                             Text="00"
+                             TextAlignment="Center"
+                             VerticalAlignment="Center"
+                             ToolTip="Seconds"
+                             KeyDown="TimeLimitInput_KeyDown" />
+                    <Button Style="{StaticResource ControlButtonStyle}"
+                            Command="{Binding SetTimeLimitCommand}"
+                            Content="Set"
+                            Margin="12,0,0,0"
+                            Click="SetTimeLimit_Click" />
+                </StackPanel>
+            </Grid>
         </Border>
 
         <!-- Red Side Panel -->
-        <Border x:Name="RedPanel" Grid.Row="1" Grid.Column="0" Style="{StaticResource PanelStyle}">
+        <Border x:Name="RedPanel" Grid.Row="2" Grid.RowSpan="2" Grid.Column="0" Style="{StaticResource PanelStyle}" Margin="0,0,8,0">
             <Grid>
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <!-- Header -->
+                <!-- Header with Name Input -->
                 <Grid Grid.Row="0" Margin="0,0,0,16">
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
@@ -110,7 +284,16 @@
                                Foreground="{StaticResource RedAccentBrush}"
                                FontFamily="{StaticResource FontUI}"
                                VerticalAlignment="Center" />
-                    <TextBlock x:Name="RedScoreDisplay" Grid.Column="1"
+                    <TextBox Grid.Column="1"
+                             Style="{StaticResource InputStyle}"
+                             Text="{Binding RedName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             FontSize="20"
+                             FontWeight="600"
+                             Foreground="{StaticResource RedAccentBrush}"
+                             HorizontalAlignment="Stretch"
+                             VerticalAlignment="Center"
+                             Margin="16,0" />
+                    <TextBlock Grid.Column="2" x:Name="RedScoreDisplay"
                                Text="{Binding RedScore, FallbackValue=0}"
                                FontSize="40"
                                FontWeight="700"
@@ -120,8 +303,8 @@
                                Margin="16,0,0,0" />
                 </Grid>
 
-                <!-- Buttons Grid -->
-                <UniformGrid Grid.Row="1" Rows="2" Columns="2"
+                <!-- Score Buttons Grid -->
+                <UniformGrid Grid.Row="2" Rows="2" Columns="2"
                              Margin="0,12,0,0">
                     <Button Style="{StaticResource RedScoreButtonStyle}"
                             Command="{Binding AddRedCommand}"
@@ -144,16 +327,18 @@
         </Border>
 
         <!-- Blue Side Panel -->
-        <Border x:Name="BluePanel" Grid.Row="1" Grid.Column="1" Style="{StaticResource PanelStyle}" Margin="16,0,0,0">
+        <Border x:Name="BluePanel" Grid.Row="2" Grid.RowSpan="2" Grid.Column="1" Style="{StaticResource PanelStyle}" Margin="8,0,0,0">
             <Grid>
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <!-- Header -->
+                <!-- Header with Name Input -->
                 <Grid Grid.Row="0" Margin="0,0,0,16">
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
@@ -163,7 +348,16 @@
                                Foreground="{StaticResource BlueAccentBrush}"
                                FontFamily="{StaticResource FontUI}"
                                VerticalAlignment="Center" />
-                    <TextBlock x:Name="BlueScoreDisplay" Grid.Column="1"
+                    <TextBox Grid.Column="1"
+                             Style="{StaticResource InputStyle}"
+                             Text="{Binding BlueName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             FontSize="20"
+                             FontWeight="600"
+                             Foreground="{StaticResource BlueAccentBrush}"
+                             HorizontalAlignment="Stretch"
+                             VerticalAlignment="Center"
+                             Margin="16,0" />
+                    <TextBlock Grid.Column="2" x:Name="BlueScoreDisplay"
                                Text="{Binding BlueScore, FallbackValue=0}"
                                FontSize="40"
                                FontWeight="700"
@@ -173,8 +367,8 @@
                                Margin="16,0,0,0" />
                 </Grid>
 
-                <!-- Buttons Grid -->
-                <UniformGrid Grid.Row="1" Rows="2" Columns="2"
+                <!-- Score Buttons Grid -->
+                <UniformGrid Grid.Row="2" Rows="2" Columns="2"
                              Margin="0,12,0,0">
                     <Button Style="{StaticResource BlueScoreButtonStyle}"
                             Command="{Binding AddBlueCommand}"
@@ -197,7 +391,7 @@
         </Border>
 
         <!-- Controls Section -->
-        <StackPanel Grid.Row="2" Grid.ColumnSpan="2"
+        <StackPanel Grid.Row="4" Grid.ColumnSpan="2"
                     Orientation="Horizontal"
                     HorizontalAlignment="Center"
                     Margin="0,24,0,0">
@@ -218,10 +412,18 @@
                     Command="{Binding ResetTimerCommand}"
                     Content="Reset Timer"
                     Margin="12,0,0,0" />
+            <Button Style="{StaticResource ControlButtonStyle}"
+                    Command="{Binding ResetScoresCommand}"
+                    Content="Reset Scores"
+                    Margin="12,0,0,0" />
             <Button Style="{StaticResource PrimaryControlButtonStyle}"
                     Command="{Binding ResetAllCommand}"
                     Content="Reset All"
                     Margin="20,0,0,0" />
+            <Button Style="{StaticResource ControlButtonStyle}"
+                    Command="{Binding NewFightCommand}"
+                    Content="New Fight"
+                    Margin="12,0,0,0" />
         </StackPanel>
     </Grid>
 </Window>

@@ -19,8 +19,10 @@
   <ItemGroup>
     <Compile Include="App.xaml.cs" />
     <Compile Include="MainWindow.xaml.cs" />
+    <Compile Include="Models\Fight.cs" />
     <Compile Include="Services\ScoreService.cs" />
     <Compile Include="Services\TimerService.cs" />
+    <Compile Include="Services\FightService.cs" />
     <Compile Include="ViewModels\MainViewModel.cs" />
     <Compile Include="ViewModels\DisplayViewModel.cs" />
     <Compile Include="Windows\ScoringWindow.xaml.cs" />
