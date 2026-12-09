@@ -146,6 +146,11 @@ public sealed class FightService : INotifyPropertyChanged, IDisposable
         }
     }
 
+    public void Save()
+    {
+        SaveFights();
+    }
+
     public void Dispose()
     {
         SaveFights();

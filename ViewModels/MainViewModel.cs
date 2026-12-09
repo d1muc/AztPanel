@@ -167,6 +167,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             fight.Red.Name = _scoreService.RedName;
             fight.Blue.Name = _scoreService.BlueName;
+            _fightService.Save();
         }
     }
 
