@@ -284,7 +284,8 @@
                                Foreground="{StaticResource RedAccentBrush}"
                                FontFamily="{StaticResource FontUI}"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1"
+                    <TextBox x:Name="RedNameInput"
+                             Grid.Column="1"
                              Style="{StaticResource InputStyle}"
                              Text="{Binding RedName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              FontSize="20"
@@ -292,7 +293,8 @@
                              Foreground="{StaticResource RedAccentBrush}"
                              HorizontalAlignment="Stretch"
                              VerticalAlignment="Center"
-                             Margin="16,0" />
+                             Margin="16,0"
+                             KeyDown="RedNameInput_KeyDown" />
                     <TextBlock Grid.Column="2" x:Name="RedScoreDisplay"
                                Text="{Binding RedScore, FallbackValue=0}"
                                FontSize="40"
@@ -348,7 +350,8 @@
                                Foreground="{StaticResource BlueAccentBrush}"
                                FontFamily="{StaticResource FontUI}"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1"
+                    <TextBox x:Name="BlueNameInput"
+                             Grid.Column="1"
                              Style="{StaticResource InputStyle}"
                              Text="{Binding BlueName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              FontSize="20"
@@ -356,7 +359,8 @@
                              Foreground="{StaticResource BlueAccentBrush}"
                              HorizontalAlignment="Stretch"
                              VerticalAlignment="Center"
-                             Margin="16,0" />
+                             Margin="16,0"
+                             KeyDown="BlueNameInput_KeyDown" />
                     <TextBlock Grid.Column="2" x:Name="BlueScoreDisplay"
                                Text="{Binding BlueScore, FallbackValue=0}"
                                FontSize="40"

@@ -51,4 +51,22 @@ public partial class ScoringWindow : Window
             _viewModel.SetTimeLimit(timeLimit);
         }
     }
+
+    private void RedNameInput_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter && sender is TextBox textBox)
+        {
+            textBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+            Keyboard.ClearFocus();
+        }
+    }
+
+    private void BlueNameInput_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter && sender is TextBox textBox)
+        {
+            textBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+            Keyboard.ClearFocus();
+        }
+    }
 }
