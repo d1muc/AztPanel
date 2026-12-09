@@ -3,140 +3,31 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:AztPanel.Windows"
         mc:Ignorable="d"
         Title="AztPanel - Display" Height="720" Width="1200"
         WindowStartupLocation="CenterScreen"
-        Background="#0D1117"
-        FontFamily="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+        Background="{StaticResource Bg0Brush}"
+        FontFamily="{StaticResource FontUI}"
         KeyDown="Window_KeyDown"
         MouseDoubleClick="Window_MouseDoubleClick">
 
     <Window.Resources>
         <ResourceDictionary>
-            <!-- Colors -->
-            <Color x:Key="BgPrimaryColor">#0D1117</Color>
-            <Color x:Key="BgSecondaryColor">#161B22</Color>
-            <Color x:Key="BgTertiaryColor">#21262D</Color>
-            <Color x:Key="RedPrimaryColor">#FF4444</Color>
-            <Color x:Key="RedGlowColor">#FF6B6B</Color>
-            <Color x:Key="BluePrimaryColor">#4488FF</Color>
-            <Color x:Key="BlueGlowColor">#6BB3FF</Color>
-            <Color x:Key="TextPrimaryColor">#E6EDF3</Color>
-            <Color x:Key="TextSecondaryColor">#8B949E</Color>
-            <Color x:Key="BorderColor">#30363D</Color>
-
-            <SolidColorBrush x:Key="BgPrimary" Color="{StaticResource BgPrimaryColor}" />
-            <SolidColorBrush x:Key="BgSecondary" Color="{StaticResource BgSecondaryColor}" />
-            <SolidColorBrush x:Key="BgTertiary" Color="{StaticResource BgTertiaryColor}" />
-            <SolidColorBrush x:Key="RedPrimary" Color="{StaticResource RedPrimaryColor}" />
-            <SolidColorBrush x:Key="RedGlow" Color="{StaticResource RedGlowColor}" />
-            <SolidColorBrush x:Key="BluePrimary" Color="{StaticResource BluePrimaryColor}" />
-            <SolidColorBrush x:Key="BlueGlow" Color="{StaticResource BlueGlowColor}" />
-            <SolidColorBrush x:Key="TextPrimary" Color="{StaticResource TextPrimaryColor}" />
-            <SolidColorBrush x:Key="TextSecondary" Color="{StaticResource TextSecondaryColor}" />
-            <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
+            <!-- Window-specific styles only -->
 
             <!-- Participant Card Style -->
             <Style x:Key="ParticipantCardStyle" TargetType="Border">
-                <Setter Property="Background">
-                    <Setter.Value>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                            <GradientStop Color="#161B22" Offset="0" />
-                            <GradientStop Color="#21262D" Offset="1" />
-                        </LinearGradientBrush>
-                    </Setter.Value>
-                </Setter>
+                <Setter Property="Background" Value="{StaticResource Bg1Brush}" />
                 <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
-                <Setter Property="BorderThickness" Value="2" />
-                <Setter Property="CornerRadius" Value="24" />
-                <Setter Property="Padding" Value="40,32" />
-                <Setter Property="Margin" Value="12" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="{StaticResource RadiusCard}" />
+                <Setter Property="Padding" Value="32" />
+                <Setter Property="Margin" Value="16" />
             </Style>
-
-            <!-- Score Pop Animation -->
-            <Storyboard x:Key="ScorePopAnimation">
-                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)">
-                    <EasingDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                    <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="1.25" />
-                    <EasingDoubleKeyFrame KeyTime="0:0:0.4" Value="1" />
-                </DoubleAnimationUsingKeyFrames>
-                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)">
-                    <EasingDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                    <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="1.25" />
-                    <EasingDoubleKeyFrame KeyTime="0:0:0.4" Value="1" />
-                </DoubleAnimationUsingKeyFrames>
-            </Storyboard>
-
-            <!-- Card Flash Animation -->
-            <Storyboard x:Key="CardFlashAnimation">
-                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Effect.(DropShadowEffect.BlurRadius)">
-                    <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0" />
-                    <EasingDoubleKeyFrame KeyTime="0:0:0.18" Value="80" />
-                    <EasingDoubleKeyFrame KeyTime="0:0:0.6" Value="0" />
-                </DoubleAnimationUsingKeyFrames>
-                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Effect.(DropShadowEffect.Opacity)">
-                    <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0" />
-                    <EasingDoubleKeyFrame KeyTime="0:0:0.18" Value="0.6" />
-                    <EasingDoubleKeyFrame KeyTime="0:0:0.6" Value="0" />
-                </DoubleAnimationUsingKeyFrames>
-                <ColorAnimationUsingKeyFrames Storyboard.TargetProperty="Effect.(DropShadowEffect.Color)">
-                    <EasingColorKeyFrame KeyTime="0:0:0" Value="Transparent" />
-                    <EasingColorKeyFrame KeyTime="0:0:0.18" Value="#FF4444" />
-                    <EasingColorKeyFrame KeyTime="0:0:0.6" Value="Transparent" />
-                </ColorAnimationUsingKeyFrames>
-                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="RenderTransform.(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
-                    <EasingDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                    <EasingDoubleKeyFrame KeyTime="0:0:0.18" Value="1.02" />
-                    <EasingDoubleKeyFrame KeyTime="0:0:0.6" Value="1" />
-                </DoubleAnimationUsingKeyFrames>
-                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="RenderTransform.(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
-                    <EasingDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                    <EasingDoubleKeyFrame KeyTime="0:0:0.18" Value="1.02" />
-                    <EasingDoubleKeyFrame KeyTime="0:0:0.6" Value="1" />
-                </DoubleAnimationUsingKeyFrames>
-            </Storyboard>
-
-            <!-- Fade In Animation -->
-            <Storyboard x:Key="FadeInAnimation">
-                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.5" />
-                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(TranslateTransform.Y)" From="10" To="0" Duration="0:0:0.5">
-                    <DoubleAnimation.EasingFunction>
-                        <CubicEase EasingMode="EaseOut" />
-                    </DoubleAnimation.EasingFunction>
-                </DoubleAnimation>
-            </Storyboard>
-
-            <!-- Slide In Animations -->
-            <Storyboard x:Key="SlideInLeftAnimation">
-                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.6">
-                    <DoubleAnimation.EasingFunction>
-                        <CubicEase EasingMode="EaseOut" />
-                    </DoubleAnimation.EasingFunction>
-                </DoubleAnimation>
-                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(TranslateTransform.X)" From="-30" To="0" Duration="0:0:0.6">
-                    <DoubleAnimation.EasingFunction>
-                        <CubicEase EasingMode="EaseOut" />
-                    </DoubleAnimation.EasingFunction>
-                </DoubleAnimation>
-            </Storyboard>
-
-            <Storyboard x:Key="SlideInRightAnimation">
-                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.6">
-                    <DoubleAnimation.EasingFunction>
-                        <CubicEase EasingMode="EaseOut" />
-                    </DoubleAnimation.EasingFunction>
-                </DoubleAnimation>
-                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(TranslateTransform.X)" From="30" To="0" Duration="0:0:0.6">
-                    <DoubleAnimation.EasingFunction>
-                        <CubicEase EasingMode="EaseOut" />
-                    </DoubleAnimation.EasingFunction>
-                </DoubleAnimation>
-            </Storyboard>
         </ResourceDictionary>
     </Window.Resources>
 
-    <Grid>
+    <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -144,42 +35,44 @@
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <Grid Grid.Row="0" Margin="24,24,24,0">
+        <Grid Grid.Row="0" Margin="0,0,0,16">
             <Grid.Triggers>
                 <EventTrigger RoutedEvent="Grid.Loaded">
                     <BeginStoryboard Storyboard="{StaticResource FadeInAnimation}" />
                 </EventTrigger>
             </Grid.Triggers>
-            <Grid.RenderTransform>
-                <TranslateTransform />
-            </Grid.RenderTransform>
-
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
             <TextBlock Grid.Column="0" Text="COMPETITION SCOREBOARD"
-                       FontSize="32" FontWeight="Bold"
-                       FontFamily="Segoe UI"
-                       Foreground="{StaticResource TextPrimary}"
+                       FontSize="24"
+                       FontWeight="600"
+                       FontFamily="{StaticResource FontUI}"
+                       Foreground="{StaticResource Fg1Brush}"
                        VerticalAlignment="Center" />
 
-            <Border Grid.Column="1" Background="#161B22" BorderBrush="{StaticResource BorderBrush}" BorderThickness="2" CornerRadius="12" Padding="16,8" MinWidth="200">
-                <Border.Effect>
-                    <DropShadowEffect Color="#FFFFFF" ShadowDepth="0" BlurRadius="30" Opacity="0.2" />
-                </Border.Effect>
+            <Border Grid.Column="1"
+                    Background="{StaticResource Bg2Brush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource RadiusControl}"
+                    Padding="20,12"
+                    MinWidth="220">
                 <TextBlock x:Name="DisplayTimer"
                            Text="{Binding TimerDisplay, FallbackValue=00:00.00}"
-                           FontSize="40" FontWeight="Bold"
-                           Foreground="{StaticResource TextPrimary}"
-                           FontFamily="Consolas, 'Segoe UI Mono', monospace"
-                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                           FontSize="36"
+                           FontWeight="600"
+                           Foreground="{StaticResource Fg0Brush}"
+                           FontFamily="{StaticResource FontMono}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
             </Border>
         </Grid>
 
         <!-- Participants Grid -->
-        <Grid Grid.Row="1" Margin="24,12,24,12">
+        <Grid Grid.Row="1" Margin="0,12,0,12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
@@ -189,21 +82,15 @@
             <Border x:Name="RedCard" Grid.Column="0" Style="{StaticResource ParticipantCardStyle}">
                 <Border.Triggers>
                     <EventTrigger RoutedEvent="Border.Loaded">
-                        <BeginStoryboard Storyboard="{StaticResource SlideInLeftAnimation}" />
+                        <BeginStoryboard Storyboard="{StaticResource FadeInAnimation}" />
                     </EventTrigger>
                     <EventTrigger RoutedEvent="TextBlock.Loaded" SourceName="RedScoreDisplay">
                         <BeginStoryboard Storyboard="{StaticResource ScorePopAnimation}" x:Name="RedScorePop" />
                     </EventTrigger>
                 </Border.Triggers>
                 <Border.RenderTransform>
-                    <TransformGroup>
-                        <ScaleTransform />
-                        <TranslateTransform />
-                    </TransformGroup>
+                    <ScaleTransform />
                 </Border.RenderTransform>
-                <Border.Effect>
-                    <DropShadowEffect x:Name="RedCardShadow" Color="#FF4444" ShadowDepth="0" BlurRadius="60" Opacity="0.08" />
-                </Border.Effect>
 
                 <Grid>
                     <Grid.RowDefinitions>
@@ -212,38 +99,31 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <!-- Accent bar -->
-                    <Border Grid.Row="0" Height="6" CornerRadius="4,4,0,0" Margin="-40,-32,-40,24" VerticalAlignment="Top">
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Color="#FF4444" Offset="0" />
-                                <GradientStop Color="#FF6B6B" Offset="1" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                    </Border>
+                    <!-- Accent line (signature detail) -->
+                    <Border Grid.Row="0" Height="4" CornerRadius="2,2,0,0" Margin="-32,-32,-32,24" VerticalAlignment="Top"
+                            Background="{StaticResource RedAccentBrush}" />
 
                     <TextBlock Grid.Row="1" x:Name="RedNameDisplay"
                                Text="{Binding RedName, FallbackValue=PLAYER 1}"
-                               FontSize="36" FontWeight="Bold"
-                               Foreground="{StaticResource TextPrimary}"
-                               FontFamily="Segoe UI"
+                               FontSize="28"
+                               FontWeight="600"
+                               Foreground="{StaticResource Fg0Brush}"
+                               FontFamily="{StaticResource FontUI}"
                                HorizontalAlignment="Center"
-                               Margin="0,0,0,24" />
+                               Margin="0,0,0,20" />
 
                     <TextBlock Grid.Row="2" x:Name="RedScoreDisplay"
                                Text="{Binding RedScore, FallbackValue=0}"
-                               FontSize="96" FontWeight="ExtraBold"
-                               Foreground="{StaticResource RedPrimary}"
-                               FontFamily="Consolas, 'Segoe UI Mono', monospace"
+                               FontSize="80"
+                               FontWeight="700"
+                               Foreground="{StaticResource RedAccentBrush}"
+                               FontFamily="{StaticResource FontMono}"
                                HorizontalAlignment="Center"
                                LineHeight="1"
                                RenderTransformOrigin="0.5,0.5">
                         <TextBlock.RenderTransform>
                             <ScaleTransform />
                         </TextBlock.RenderTransform>
-                        <TextBlock.Effect>
-                            <DropShadowEffect Color="#FF4444" ShadowDepth="0" BlurRadius="40" Opacity="0.8" />
-                        </TextBlock.Effect>
                     </TextBlock>
                 </Grid>
             </Border>
@@ -252,21 +132,15 @@
             <Border x:Name="BlueCard" Grid.Column="1" Style="{StaticResource ParticipantCardStyle}">
                 <Border.Triggers>
                     <EventTrigger RoutedEvent="Border.Loaded">
-                        <BeginStoryboard Storyboard="{StaticResource SlideInRightAnimation}" />
+                        <BeginStoryboard Storyboard="{StaticResource FadeInAnimation}" />
                     </EventTrigger>
                     <EventTrigger RoutedEvent="TextBlock.Loaded" SourceName="BlueScoreDisplay">
                         <BeginStoryboard Storyboard="{StaticResource ScorePopAnimation}" x:Name="BlueScorePop" />
                     </EventTrigger>
                 </Border.Triggers>
                 <Border.RenderTransform>
-                    <TransformGroup>
-                        <ScaleTransform />
-                        <TranslateTransform />
-                    </TransformGroup>
+                    <ScaleTransform />
                 </Border.RenderTransform>
-                <Border.Effect>
-                    <DropShadowEffect x:Name="BlueCardShadow" Color="#4488FF" ShadowDepth="0" BlurRadius="60" Opacity="0.08" />
-                </Border.Effect>
 
                 <Grid>
                     <Grid.RowDefinitions>
@@ -275,57 +149,49 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <!-- Accent bar -->
-                    <Border Grid.Row="0" Height="6" CornerRadius="4,4,0,0" Margin="-40,-32,-40,24" VerticalAlignment="Top">
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Color="#4488FF" Offset="0" />
-                                <GradientStop Color="#6BB3FF" Offset="1" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                    </Border>
+                    <!-- Accent line (signature detail) -->
+                    <Border Grid.Row="0" Height="4" CornerRadius="2,2,0,0" Margin="-32,-32,-32,24" VerticalAlignment="Top"
+                            Background="{StaticResource BlueAccentBrush}" />
 
                     <TextBlock Grid.Row="1" x:Name="BlueNameDisplay"
                                Text="{Binding BlueName, FallbackValue=PLAYER 2}"
-                               FontSize="36" FontWeight="Bold"
-                               Foreground="{StaticResource TextPrimary}"
-                               FontFamily="Segoe UI"
+                               FontSize="28"
+                               FontWeight="600"
+                               Foreground="{StaticResource Fg0Brush}"
+                               FontFamily="{StaticResource FontUI}"
                                HorizontalAlignment="Center"
-                               Margin="0,0,0,24" />
+                               Margin="0,0,0,20" />
 
                     <TextBlock Grid.Row="2" x:Name="BlueScoreDisplay"
                                Text="{Binding BlueScore, FallbackValue=0}"
-                               FontSize="96" FontWeight="ExtraBold"
-                               Foreground="{StaticResource BluePrimary}"
-                               FontFamily="Consolas, 'Segoe UI Mono', monospace"
+                               FontSize="80"
+                               FontWeight="700"
+                               Foreground="{StaticResource BlueAccentBrush}"
+                               FontFamily="{StaticResource FontMono}"
                                HorizontalAlignment="Center"
                                LineHeight="1"
                                RenderTransformOrigin="0.5,0.5">
                         <TextBlock.RenderTransform>
                             <ScaleTransform />
                         </TextBlock.RenderTransform>
-                        <TextBlock.Effect>
-                            <DropShadowEffect Color="#4488FF" ShadowDepth="0" BlurRadius="40" Opacity="0.8" />
-                        </TextBlock.Effect>
                     </TextBlock>
                 </Grid>
             </Border>
         </Grid>
 
         <!-- Footer -->
-        <Border Grid.Row="2" Margin="24,0,24,24" Padding="0,16,0,0"
-                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+        <Border Grid.Row="2" Margin="0,16,0,0"
+                Padding="0,16,0,0"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0">
             <Border.Triggers>
                 <EventTrigger RoutedEvent="Border.Loaded">
                     <BeginStoryboard Storyboard="{StaticResource FadeInAnimation}" />
                 </EventTrigger>
             </Border.Triggers>
-            <Border.RenderTransform>
-                <TranslateTransform />
-            </Border.RenderTransform>
-            <TextBlock Text="Waiting for updates..."
-                       FontSize="14"
-                       Foreground="{StaticResource TextSecondary}"
+            <TextBlock Text="Awaiting updates"
+                       FontSize="13"
+                       Foreground="{StaticResource Fg1Brush}"
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center" />
         </Border>
