@@ -11,6 +11,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private readonly ScoreService _scoreService;
     private readonly TimerService _timerService;
     private readonly FightService _fightService;
+    private bool _suppressNameSync;
 
     public MainViewModel(ScoreService scoreService, TimerService timerService, FightService fightService)
     {
@@ -23,7 +24,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             if (e.PropertyName == nameof(ScoreService.RedScore) || e.PropertyName == nameof(ScoreService.BlueScore))
                 OnPropertyChanged(nameof(BlueScore));
-            if (e.PropertyName == nameof(ScoreService.RedName) || e.PropertyName == nameof(ScoreService.BlueName))
+            if (!_suppressNameSync && (e.PropertyName == nameof(ScoreService.RedName) || e.PropertyName == nameof(ScoreService.BlueName)))
                 SyncNamesToCurrentFight();
         };
         _timerService.PropertyChanged += (_, _) => OnPropertyChanged(nameof(TimerDisplay));
@@ -151,8 +152,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
         var fight = _fightService.CurrentFight;
         if (fight != null)
         {
+            _suppressNameSync = true;
             _scoreService.RedName = fight.Red.Name;
             _scoreService.BlueName = fight.Blue.Name;
+            _suppressNameSync = false;
             _scoreService.SetRedScore(fight.Red.Score);
             _scoreService.SetBlueScore(fight.Blue.Score);
             _timerService.SetTimeLimit(fight.Red.TimeLimit);
