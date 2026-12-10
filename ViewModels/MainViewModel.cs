@@ -61,6 +61,18 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public int RedScore => _scoreService.RedScore;
     public int BlueScore => _scoreService.BlueScore;
     public string TimerDisplay => _timerService.RemainingDisplay;
+
+    public string RedName
+    {
+        get => _scoreService.RedName;
+        set => _scoreService.RedName = value;
+    }
+
+    public string BlueName
+    {
+        get => _scoreService.BlueName;
+        set => _scoreService.BlueName = value;
+    }
     public int CurrentFightNumber => _fightService.CurrentFight?.Number ?? 0;
     public int FightCount => _fightService.Fights.Count;
     public bool CanGoPrevious => _fightService.CanGoPrevious;
