@@ -112,6 +112,7 @@
                 VerticalAlignment="Top"
                 HorizontalAlignment="Center"
                 Margin="0,40,0,0"
+                Grid.ColumnSpan="2"
                 Background="{StaticResource TimerBgBrush}"
                 CornerRadius="24"
                 Padding="60,12"
