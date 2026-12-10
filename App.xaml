@@ -5,7 +5,24 @@
              xmlns:System="clr-namespace:System;assembly=mscorlib">
     <Application.Resources>
         <ResourceDictionary>
-            <!-- Shared Neutral Color Ramp -->
+            <!-- Broadcast Color Palette -->
+            <Color x:Key="RedCorner">#D92638</Color>
+            <Color x:Key="RedCornerDeep">#A01C2A</Color>
+            <Color x:Key="BlueCorner">#1D63DC</Color>
+            <Color x:Key="BlueCornerDeep">#1548A0</Color>
+            <Color x:Key="TimerBg">#0A0A0F</Color>
+            <Color x:Key="TextOnColor">#FFFFFF</Color>
+            <Color x:Key="TextMuted">#CCCCCC</Color>
+
+            <SolidColorBrush x:Key="RedCornerBrush" Color="{StaticResource RedCorner}" />
+            <SolidColorBrush x:Key="RedCornerDeepBrush" Color="{StaticResource RedCornerDeep}" />
+            <SolidColorBrush x:Key="BlueCornerBrush" Color="{StaticResource BlueCorner}" />
+            <SolidColorBrush x:Key="BlueCornerDeepBrush" Color="{StaticResource BlueCornerDeep}" />
+            <SolidColorBrush x:Key="TimerBgBrush" Color="{StaticResource TimerBg}" />
+            <SolidColorBrush x:Key="TextOnColorBrush" Color="{StaticResource TextOnColor}" />
+            <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMuted}" />
+
+            <!-- Shared Neutral Color Ramp (for other windows) -->
             <Color x:Key="Bg0">#0D1117</Color>
             <Color x:Key="Bg1">#161B22</Color>
             <Color x:Key="Bg2">#21262D</Color>
@@ -15,10 +32,6 @@
             <Color x:Key="Fg2">#484F58</Color>
             <Color x:Key="BorderColor">#30363D</Color>
 
-            <!-- Accents -->
-            <Color x:Key="RedAccent">#FF4444</Color>
-            <Color x:Key="BlueAccent">#4488FF</Color>
-
             <SolidColorBrush x:Key="Bg0Brush" Color="{StaticResource Bg0}" />
             <SolidColorBrush x:Key="Bg1Brush" Color="{StaticResource Bg1}" />
             <SolidColorBrush x:Key="Bg2Brush" Color="{StaticResource Bg2}" />
@@ -27,8 +40,6 @@
             <SolidColorBrush x:Key="Fg1Brush" Color="{StaticResource Fg1}" />
             <SolidColorBrush x:Key="Fg2Brush" Color="{StaticResource Fg2}" />
             <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
-            <SolidColorBrush x:Key="RedAccentBrush" Color="{StaticResource RedAccent}" />
-            <SolidColorBrush x:Key="BlueAccentBrush" Color="{StaticResource BlueAccent}" />
 
             <!-- Shared Spacing (4px grid) -->
             <System:Double x:Key="Space1">4</System:Double>
@@ -46,9 +57,10 @@
             <CornerRadius x:Key="RadiusCard">16</CornerRadius>
             <CornerRadius x:Key="RadiusPanel">20</CornerRadius>
 
-            <!-- Shared Typography -->
+            <!-- Broadcast Typography -->
+            <FontFamily x:Key="FontDisplay">Segoe UI Black, Segoe UI, Roboto, Inter, sans-serif</FontFamily>
+            <FontFamily x:Key="FontMono">Segoe UI, Roboto, Inter, 'Segoe UI Mono', monospace</FontFamily>
             <FontFamily x:Key="FontUI">Segoe UI</FontFamily>
-            <FontFamily x:Key="FontMono">Consolas, 'Segoe UI Mono', monospace</FontFamily>
 
             <!-- Shared Base Button Style -->
             <Style x:Key="BaseButtonStyle" TargetType="Button">

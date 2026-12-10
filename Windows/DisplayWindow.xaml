@@ -4,196 +4,141 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="AztPanel - Display" Height="720" Width="1200"
+        Title="AztPanel - Display"
+        Height="720" Width="1200"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource Bg0Brush}"
-        FontFamily="{StaticResource FontUI}"
+        WindowState="Maximized"
+        Background="{StaticResource RedCornerBrush}"
+        FontFamily="{StaticResource FontDisplay}"
         KeyDown="Window_KeyDown"
         MouseDoubleClick="Window_MouseDoubleClick">
 
-    <Window.Resources>
-        <ResourceDictionary>
-            <!-- Window-specific styles only -->
-
-            <!-- Participant Card Style -->
-            <Style x:Key="ParticipantCardStyle" TargetType="Border">
-                <Setter Property="Background" Value="{StaticResource Bg1Brush}" />
-                <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
-                <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="CornerRadius" Value="{StaticResource RadiusCard}" />
-                <Setter Property="Padding" Value="32" />
-                <Setter Property="Margin" Value="16" />
-            </Style>
-        </ResourceDictionary>
-    </Window.Resources>
-
-    <Grid Margin="24">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-
-        <!-- Header -->
-        <Grid Grid.Row="0" Margin="0,0,0,16">
-            <Grid.Triggers>
-                <EventTrigger RoutedEvent="Grid.Loaded">
-                    <BeginStoryboard Storyboard="{StaticResource FadeInAnimation}" />
-                </EventTrigger>
-            </Grid.Triggers>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-
-            <TextBlock Grid.Column="0" Text="COMPETITION SCOREBOARD"
-                       FontSize="24"
-                       FontWeight="600"
-                       FontFamily="{StaticResource FontUI}"
-                       Foreground="{StaticResource Fg1Brush}"
-                       VerticalAlignment="Center" />
-
-            <Border Grid.Column="1"
-                    Background="{StaticResource Bg2Brush}"
-                    BorderBrush="{StaticResource BorderBrush}"
-                    BorderThickness="1"
-                    CornerRadius="{StaticResource RadiusControl}"
-                    Padding="20,12"
-                    MinWidth="220">
+    <Viewbox Stretch="Uniform" StretchDirection="Both">
+        <Grid Width="1920" Height="1080">
+            <!-- Timer centered at top -->
+            <Border x:Name="TimerBlock"
+                    Height="160"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Center"
+                    Margin="0,40,0,0"
+                    Background="{StaticResource TimerBgBrush}"
+                    CornerRadius="24"
+                    Padding="60,12">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000" Opacity="0.5" BlurRadius="20" ShadowDepth="4" />
+                </Border.Effect>
                 <TextBlock x:Name="DisplayTimer"
-                           Text="{Binding TimerDisplay, FallbackValue=00:00.00}"
-                           FontSize="36"
-                           FontWeight="600"
-                           Foreground="{StaticResource Fg0Brush}"
+                           Text="{Binding TimerDisplay, FallbackValue=03:00}"
+                           FontSize="110"
+                           FontWeight="800"
+                           Foreground="{StaticResource TextOnColorBrush}"
                            FontFamily="{StaticResource FontMono}"
                            HorizontalAlignment="Center"
-                           VerticalAlignment="Center" />
+                           VerticalAlignment="Center"
+                           FontStretch="UltraExpanded" />
             </Border>
+
+            <!-- Two color zones: Red (left) and Blue (right) -->
+            <Grid Margin="0,220,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- RED CORNER -->
+                <Border Grid.Column="0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="{StaticResource RedCorner}" Offset="0" />
+                            <GradientStop Color="{StaticResource RedCornerDeep}" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Fighter Name -->
+                        <TextBlock x:Name="RedNameDisplay"
+                                   Text="{Binding RedName, FallbackValue=FIGHTER RED}"
+                                   FontSize="64"
+                                   FontWeight="700"
+                                   Foreground="{StaticResource TextOnColorBrush}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Margin="40,40,40,20"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   LineHeight="72" />
+
+                        <!-- SCORE - massive, centered -->
+                        <Viewbox Grid.Row="1" Stretch="Uniform" StretchDirection="DownOnly" Margin="60,0,60,40">
+                            <TextBlock x:Name="RedScoreDisplay"
+                                       Text="{Binding RedScore, FallbackValue=0}"
+                                       FontSize="400"
+                                       FontWeight="900"
+                                       Foreground="{StaticResource TextOnColorBrush}"
+                                       FontFamily="{StaticResource FontMono}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       LineHeight="1"
+                                       FontStretch="UltraExpanded" />
+                        </Viewbox>
+
+                        <!-- Bottom indicator -->
+                        <Border Grid.Row="2" Height="8" Background="#FF6B6B" Opacity="0.6" Margin="80,0,80,20" CornerRadius="4" />
+                    </Grid>
+                </Border>
+
+                <!-- BLUE CORNER -->
+                <Border Grid.Column="1">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="{StaticResource BlueCorner}" Offset="0" />
+                            <GradientStop Color="{StaticResource BlueCornerDeep}" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Fighter Name -->
+                        <TextBlock x:Name="BlueNameDisplay"
+                                   Text="{Binding BlueName, FallbackValue=FIGHTER BLUE}"
+                                   FontSize="64"
+                                   FontWeight="700"
+                                   Foreground="{StaticResource TextOnColorBrush}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Margin="40,40,40,20"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   LineHeight="72" />
+
+                        <!-- SCORE - massive, centered -->
+                        <Viewbox Grid.Row="1" Stretch="Uniform" StretchDirection="DownOnly" Margin="60,0,60,40">
+                            <TextBlock x:Name="BlueScoreDisplay"
+                                       Text="{Binding BlueScore, FallbackValue=0}"
+                                       FontSize="400"
+                                       FontWeight="900"
+                                       Foreground="{StaticResource TextOnColorBrush}"
+                                       FontFamily="{StaticResource FontMono}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       LineHeight="1"
+                                       FontStretch="UltraExpanded" />
+                        </Viewbox>
+
+                        <!-- Bottom indicator -->
+                        <Border Grid.Row="2" Height="8" Background="#6BB3FF" Opacity="0.6" Margin="80,0,80,20" CornerRadius="4" />
+                    </Grid>
+                </Border>
+            </Grid>
         </Grid>
-
-        <!-- Participants Grid -->
-        <Grid Grid.Row="1" Margin="0,12,0,12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <!-- Red Participant Card -->
-            <Border x:Name="RedCard" Grid.Column="0" Style="{StaticResource ParticipantCardStyle}">
-                <Border.Triggers>
-                    <EventTrigger RoutedEvent="Border.Loaded">
-                        <BeginStoryboard Storyboard="{StaticResource FadeInAnimation}" />
-                    </EventTrigger>
-                    <EventTrigger RoutedEvent="TextBlock.Loaded" SourceName="RedScoreDisplay">
-                        <BeginStoryboard Storyboard="{StaticResource ScorePopAnimation}" x:Name="RedScorePop" />
-                    </EventTrigger>
-                </Border.Triggers>
-                <Border.RenderTransform>
-                    <ScaleTransform />
-                </Border.RenderTransform>
-
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-
-                    <!-- Accent line (signature detail) -->
-                    <Border Grid.Row="0" Height="4" CornerRadius="2,2,0,0" Margin="-32,-32,-32,24" VerticalAlignment="Top"
-                            Background="{StaticResource RedAccentBrush}" />
-
-                    <TextBlock Grid.Row="1" x:Name="RedNameDisplay"
-                               Text="{Binding RedName, FallbackValue=PLAYER 1}"
-                               FontSize="28"
-                               FontWeight="600"
-                               Foreground="{StaticResource Fg0Brush}"
-                               FontFamily="{StaticResource FontUI}"
-                               HorizontalAlignment="Center"
-                               Margin="0,0,0,20" />
-
-                    <TextBlock Grid.Row="2" x:Name="RedScoreDisplay"
-                               Text="{Binding RedScore, FallbackValue=0}"
-                               FontSize="80"
-                               FontWeight="700"
-                               Foreground="{StaticResource RedAccentBrush}"
-                               FontFamily="{StaticResource FontMono}"
-                               HorizontalAlignment="Center"
-                               LineHeight="1"
-                               RenderTransformOrigin="0.5,0.5">
-                        <TextBlock.RenderTransform>
-                            <ScaleTransform />
-                        </TextBlock.RenderTransform>
-                    </TextBlock>
-                </Grid>
-            </Border>
-
-            <!-- Blue Participant Card -->
-            <Border x:Name="BlueCard" Grid.Column="1" Style="{StaticResource ParticipantCardStyle}">
-                <Border.Triggers>
-                    <EventTrigger RoutedEvent="Border.Loaded">
-                        <BeginStoryboard Storyboard="{StaticResource FadeInAnimation}" />
-                    </EventTrigger>
-                    <EventTrigger RoutedEvent="TextBlock.Loaded" SourceName="BlueScoreDisplay">
-                        <BeginStoryboard Storyboard="{StaticResource ScorePopAnimation}" x:Name="BlueScorePop" />
-                    </EventTrigger>
-                </Border.Triggers>
-                <Border.RenderTransform>
-                    <ScaleTransform />
-                </Border.RenderTransform>
-
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-
-                    <!-- Accent line (signature detail) -->
-                    <Border Grid.Row="0" Height="4" CornerRadius="2,2,0,0" Margin="-32,-32,-32,24" VerticalAlignment="Top"
-                            Background="{StaticResource BlueAccentBrush}" />
-
-                    <TextBlock Grid.Row="1" x:Name="BlueNameDisplay"
-                               Text="{Binding BlueName, FallbackValue=PLAYER 2}"
-                               FontSize="28"
-                               FontWeight="600"
-                               Foreground="{StaticResource Fg0Brush}"
-                               FontFamily="{StaticResource FontUI}"
-                               HorizontalAlignment="Center"
-                               Margin="0,0,0,20" />
-
-                    <TextBlock Grid.Row="2" x:Name="BlueScoreDisplay"
-                               Text="{Binding BlueScore, FallbackValue=0}"
-                               FontSize="80"
-                               FontWeight="700"
-                               Foreground="{StaticResource BlueAccentBrush}"
-                               FontFamily="{StaticResource FontMono}"
-                               HorizontalAlignment="Center"
-                               LineHeight="1"
-                               RenderTransformOrigin="0.5,0.5">
-                        <TextBlock.RenderTransform>
-                            <ScaleTransform />
-                        </TextBlock.RenderTransform>
-                    </TextBlock>
-                </Grid>
-            </Border>
-        </Grid>
-
-        <!-- Footer -->
-        <Border Grid.Row="2" Margin="0,16,0,0"
-                Padding="0,16,0,0"
-                BorderBrush="{StaticResource BorderBrush}"
-                BorderThickness="0,1,0,0">
-            <Border.Triggers>
-                <EventTrigger RoutedEvent="Border.Loaded">
-                    <BeginStoryboard Storyboard="{StaticResource FadeInAnimation}" />
-                </EventTrigger>
-            </Border.Triggers>
-            <TextBlock Text="Awaiting updates"
-                       FontSize="13"
-                       Foreground="{StaticResource Fg1Brush}"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Center" />
-        </Border>
-    </Grid>
+    </Viewbox>
 </Window>
