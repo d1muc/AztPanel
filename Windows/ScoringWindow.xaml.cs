@@ -44,12 +44,34 @@ public partial class ScoringWindow : Window
 
     private void SetTimeLimit()
     {
-        if (int.TryParse(MinutesInput.Text, out var minutes) &&
-            int.TryParse(SecondsInput.Text, out var seconds))
+        var text = TimeLimitInput.Text?.Trim();
+        if (string.IsNullOrEmpty(text)) return;
+
+        TimeSpan timeLimit;
+        if (text.Contains(':'))
         {
-            var timeLimit = TimeSpan.FromMinutes(minutes).Add(TimeSpan.FromSeconds(seconds));
-            _viewModel.SetTimeLimit(timeLimit);
+            var parts = text.Split(':');
+            if (parts.Length == 2 &&
+                int.TryParse(parts[0], out var minutes) &&
+                int.TryParse(parts[1], out var seconds))
+            {
+                timeLimit = TimeSpan.FromMinutes(minutes).Add(TimeSpan.FromSeconds(seconds));
+            }
+            else
+            {
+                return;
+            }
         }
+        else if (int.TryParse(text, out var totalMinutes))
+        {
+            timeLimit = TimeSpan.FromMinutes(totalMinutes);
+        }
+        else
+        {
+            return;
+        }
+
+        _viewModel.SetTimeLimit(timeLimit);
     }
 
     private void RedNameInput_KeyDown(object sender, KeyEventArgs e)

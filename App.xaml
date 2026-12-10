@@ -41,6 +41,12 @@
             <SolidColorBrush x:Key="Fg2Brush" Color="{StaticResource Fg2}" />
             <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
 
+            <!-- Accents (for ScoringWindow) -->
+            <Color x:Key="RedAccent">#FF4444</Color>
+            <Color x:Key="BlueAccent">#4488FF</Color>
+            <SolidColorBrush x:Key="RedAccentBrush" Color="{StaticResource RedAccent}" />
+            <SolidColorBrush x:Key="BlueAccentBrush" Color="{StaticResource BlueAccent}" />
+
             <!-- Shared Spacing (4px grid) -->
             <System:Double x:Key="Space1">4</System:Double>
             <System:Double x:Key="Space2">8</System:Double>

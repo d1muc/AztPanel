@@ -43,7 +43,7 @@ public sealed class TimerService : INotifyPropertyChanged, IDisposable
         }
     }
 
-    public string RemainingDisplay => _remaining.ToString(@"mm\:ss\.ff");
+    public string RemainingDisplay => _remaining.ToString(@"mm\:ss");
 
     public double Progress => _timeLimit > TimeSpan.Zero
         ? 1.0 - (_remaining.TotalSeconds / _timeLimit.TotalSeconds)
