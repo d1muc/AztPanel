@@ -26,6 +26,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 OnPropertyChanged(nameof(BlueScore));
             if (!_suppressNameSync && (e.PropertyName == nameof(ScoreService.RedName) || e.PropertyName == nameof(ScoreService.BlueName)))
                 SyncNamesToCurrentFight();
+            if (e.PropertyName == nameof(ScoreService.RedName))
+                OnPropertyChanged(nameof(RedName));
+            if (e.PropertyName == nameof(ScoreService.BlueName))
+                OnPropertyChanged(nameof(BlueName));
         };
         _timerService.PropertyChanged += (_, _) => OnPropertyChanged(nameof(TimerDisplay));
         _fightService.PropertyChanged += (_, e) =>
