@@ -58,6 +58,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         NextFightCommand = new RelayCommand(NextFight, () => CanGoNext);
         GoToFightCommand = new RelayCommand<int>(GoToFight);
         NewFightCommand = new RelayCommand(NewFight);
+        DeleteFightCommand = new RelayCommand(DeleteFight, () => _fightService.Fights.Count > 1);
         SetTimeLimitCommand = new RelayCommand(SetTimeLimitFromInput);
 
         SyncFromCurrentFight();
@@ -94,6 +95,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public ICommand NextFightCommand { get; }
     public ICommand GoToFightCommand { get; }
     public ICommand NewFightCommand { get; }
+    public ICommand DeleteFightCommand { get; }
     public ICommand SetTimeLimitCommand { get; }
 
     public void AddRed(int points) => _scoreService.AddRed(points);
@@ -138,6 +140,15 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         SyncToCurrentFight();
         _fightService.CreateNewFight();
+    }
+
+    public void DeleteFight()
+    {
+        var currentIndex = _fightService.CurrentIndex;
+        if (currentIndex >= 0 && _fightService.Fights.Count > 1)
+        {
+            _fightService.RemoveFight(currentIndex);
+        }
     }
 
     public void SetTimeLimitFromInput()
