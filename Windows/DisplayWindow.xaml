@@ -13,29 +13,30 @@
         KeyDown="Window_KeyDown"
         MouseDoubleClick="Window_MouseDoubleClick">
 
-    <Viewbox Stretch="Uniform" StretchDirection="Both">
-        <Grid Width="1920" Height="1080">
-            <!-- Two color zones: Red (left) and Blue (right) - full height, 50/50 width -->
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+    <!-- Root grid fills entire window, no fixed aspect ratio -->
+    <Grid>
+        <!-- Two color zones: Red (left) and Blue (right) - full height, 50/50 width -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
 
-            <!-- RED CORNER - full height -->
-            <Border Grid.Column="0">
-                <Border.Background>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                        <GradientStop Color="{StaticResource RedCorner}" Offset="0" />
-                        <GradientStop Color="{StaticResource RedCornerDeep}" Offset="1" />
-                    </LinearGradientBrush>
-                </Border.Background>
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
+        <!-- RED CORNER - full height -->
+        <Border Grid.Column="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="{StaticResource RedCorner}" Offset="0" />
+                    <GradientStop Color="{StaticResource RedCornerDeep}" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
-                    <!-- Fighter Name -->
+                <!-- Fighter Name - responsive via Viewbox -->
+                <Viewbox Stretch="Uniform" StretchDirection="Both" Margin="40,40,40,20" MaxHeight="120">
                     <TextBlock x:Name="RedNameDisplay"
                                Text="{Binding RedName, FallbackValue=FIGHTER RED}"
                                FontSize="64"
@@ -43,42 +44,43 @@
                                Foreground="{StaticResource TextOnColorBrush}"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center"
-                               Margin="40,40,40,20"
                                TextWrapping="Wrap"
                                TextAlignment="Center"
                                LineHeight="72" />
+                </Viewbox>
 
-                    <!-- SCORE - massive, centered, scales with panel -->
-                    <Viewbox Grid.Row="1" Stretch="Uniform" StretchDirection="Both" Margin="60,0,60,40">
-                        <TextBlock x:Name="RedScoreDisplay"
-                                   Text="{Binding RedScore, FallbackValue=0}"
-                                   FontSize="400"
-                                   FontWeight="900"
-                                   Foreground="{StaticResource TextOnColorBrush}"
-                                   FontFamily="{StaticResource FontMono}"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"
-                                   LineHeight="1"
-                                   FontStretch="UltraExpanded" />
-                    </Viewbox>
-                </Grid>
-            </Border>
+                <!-- SCORE - massive, centered, scales with panel -->
+                <Viewbox Grid.Row="1" Stretch="Uniform" StretchDirection="Both" Margin="60,0,60,40">
+                    <TextBlock x:Name="RedScoreDisplay"
+                               Text="{Binding RedScore, FallbackValue=0}"
+                               FontSize="400"
+                               FontWeight="900"
+                               Foreground="{StaticResource TextOnColorBrush}"
+                               FontFamily="{StaticResource FontMono}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               LineHeight="1"
+                               FontStretch="UltraExpanded" />
+                </Viewbox>
+            </Grid>
+        </Border>
 
-            <!-- BLUE CORNER - full height -->
-            <Border Grid.Column="1">
-                <Border.Background>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                        <GradientStop Color="{StaticResource BlueCorner}" Offset="0" />
-                        <GradientStop Color="{StaticResource BlueCornerDeep}" Offset="1" />
-                    </LinearGradientBrush>
-                </Border.Background>
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
+        <!-- BLUE CORNER - full height -->
+        <Border Grid.Column="1">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="{StaticResource BlueCorner}" Offset="0" />
+                    <GradientStop Color="{StaticResource BlueCornerDeep}" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
-                    <!-- Fighter Name -->
+                <!-- Fighter Name - responsive via Viewbox -->
+                <Viewbox Stretch="Uniform" StretchDirection="Both" Margin="40,40,40,20" MaxHeight="120">
                     <TextBlock x:Name="BlueNameDisplay"
                                Text="{Binding BlueName, FallbackValue=FIGHTER BLUE}"
                                FontSize="64"
@@ -86,51 +88,54 @@
                                Foreground="{StaticResource TextOnColorBrush}"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center"
-                               Margin="40,40,40,20"
                                TextWrapping="Wrap"
                                TextAlignment="Center"
                                LineHeight="72" />
+                </Viewbox>
 
-                    <!-- SCORE - massive, centered, scales with panel -->
-                    <Viewbox Grid.Row="1" Stretch="Uniform" StretchDirection="Both" Margin="60,0,60,40">
-                        <TextBlock x:Name="BlueScoreDisplay"
-                                   Text="{Binding BlueScore, FallbackValue=0}"
-                                   FontSize="400"
-                                   FontWeight="900"
-                                   Foreground="{StaticResource TextOnColorBrush}"
-                                   FontFamily="{StaticResource FontMono}"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"
-                                   LineHeight="1"
-                                   FontStretch="UltraExpanded" />
-                    </Viewbox>
-                </Grid>
-            </Border>
+                <!-- SCORE - massive, centered, scales with panel -->
+                <Viewbox Grid.Row="1" Stretch="Uniform" StretchDirection="Both" Margin="60,0,60,40">
+                    <TextBlock x:Name="BlueScoreDisplay"
+                               Text="{Binding BlueScore, FallbackValue=0}"
+                               FontSize="400"
+                               FontWeight="900"
+                               Foreground="{StaticResource TextOnColorBrush}"
+                               FontFamily="{StaticResource FontMono}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               LineHeight="1"
+                               FontStretch="UltraExpanded" />
+                </Viewbox>
+            </Grid>
+        </Border>
 
-            <!-- Timer centered at top - scales with Viewbox -->
-            <Border x:Name="TimerBlock"
-                    Height="160"
-                    VerticalAlignment="Top"
-                    HorizontalAlignment="Center"
-                    Margin="0,40,0,0"
-                    Grid.ColumnSpan="2"
-                    Background="{StaticResource TimerBgBrush}"
-                    CornerRadius="24"
-                    Padding="60,12"
-                    Panel.ZIndex="10">
-                <Border.Effect>
-                    <DropShadowEffect Color="#000000" Opacity="0.5" BlurRadius="20" ShadowDepth="4" />
-                </Border.Effect>
-                <TextBlock x:Name="DisplayTimer"
-                           Text="{Binding TimerDisplay, FallbackValue=03:00}"
-                           FontSize="110"
-                           FontWeight="800"
-                           Foreground="{StaticResource TextOnColorBrush}"
-                           FontFamily="{StaticResource FontMono}"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
-                           FontStretch="UltraExpanded" />
-            </Border>
+        <!-- Timer centered at top - responsive via Viewbox -->
+        <Grid Grid.ColumnSpan="2" VerticalAlignment="Top" Margin="0,40,0,0" Panel.ZIndex="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Viewbox Grid.Column="1" Stretch="Uniform" StretchDirection="Both" MaxWidth="800" MaxHeight="180">
+                <Border x:Name="TimerBlock"
+                        MinWidth="400"
+                        Background="{StaticResource TimerBgBrush}"
+                        CornerRadius="24"
+                        Padding="60,12">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#000000" Opacity="0.5" BlurRadius="20" ShadowDepth="4" />
+                    </Border.Effect>
+                    <TextBlock x:Name="DisplayTimer"
+                               Text="{Binding TimerDisplay, FallbackValue=03:00}"
+                               FontSize="110"
+                               FontWeight="800"
+                               Foreground="{StaticResource TextOnColorBrush}"
+                               FontFamily="{StaticResource FontMono}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontStretch="UltraExpanded" />
+                </Border>
+            </Viewbox>
         </Grid>
-    </Viewbox>
+    </Grid>
 </Window>
