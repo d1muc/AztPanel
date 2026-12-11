@@ -106,26 +106,33 @@
             </Grid>
         </Border>
 
-        <!-- Timer centered at top (overlay on panels) - responsive via Viewbox -->
-        <Viewbox Grid.ColumnSpan="2" VerticalAlignment="Top" Margin="0,40,0,0" Panel.ZIndex="10">
-            <Border x:Name="TimerBlock"
-                    MinWidth="400"
-                    Background="{StaticResource TimerBgBrush}"
-                    CornerRadius="24"
-                    Padding="60,12">
-                <Border.Effect>
-                    <DropShadowEffect Color="#000000" Opacity="0.5" BlurRadius="20" ShadowDepth="4" />
-                </Border.Effect>
-                <TextBlock x:Name="DisplayTimer"
-                           Text="{Binding TimerDisplay, FallbackValue=03:00}"
-                           FontSize="110"
-                           FontWeight="800"
-                           Foreground="{StaticResource TextOnColorBrush}"
-                           FontFamily="{StaticResource FontMono}"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
-                           FontStretch="UltraExpanded" />
-            </Border>
-        </Viewbox>
+        <!-- Timer centered at top - responsive, constrained size -->
+        <Grid Grid.ColumnSpan="2" VerticalAlignment="Top" Margin="0,40,0,0" Panel.ZIndex="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Viewbox Grid.Column="1" Stretch="Uniform" StretchDirection="Both" MaxWidth="800" MaxHeight="180">
+                <Border x:Name="TimerBlock"
+                        MinWidth="400"
+                        Background="{StaticResource TimerBgBrush}"
+                        CornerRadius="24"
+                        Padding="60,12">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#000000" Opacity="0.5" BlurRadius="20" ShadowDepth="4" />
+                    </Border.Effect>
+                    <TextBlock x:Name="DisplayTimer"
+                               Text="{Binding TimerDisplay, FallbackValue=03:00}"
+                               FontSize="110"
+                               FontWeight="800"
+                               Foreground="{StaticResource TextOnColorBrush}"
+                               FontFamily="{StaticResource FontMono}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontStretch="UltraExpanded" />
+                </Border>
+            </Viewbox>
+        </Grid>
     </Grid>
 </Window>
