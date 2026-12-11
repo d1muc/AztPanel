@@ -111,10 +111,11 @@
             </Border>
         </Grid>
 
-        <!-- TIMER - overlay at top center, scales with window -->
+        <!-- TIMER - overlay at top center, scales with window, constrained size -->
         <Viewbox VerticalAlignment="Top" HorizontalAlignment="Center"
                  Margin="0,20,0,0" Panel.ZIndex="10"
-                 Stretch="Uniform" StretchDirection="Both">
+                 Stretch="Uniform" StretchDirection="Both"
+                 MaxWidth="800" MaxHeight="180">
             <Border x:Name="TimerBlock"
                     MinWidth="400"
                     Background="{StaticResource TimerBgBrush}"
