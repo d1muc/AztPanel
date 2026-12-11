@@ -13,39 +13,10 @@
         KeyDown="Window_KeyDown"
         MouseDoubleClick="Window_MouseDoubleClick">
 
-    <!-- Root grid: timer row (proportional) + panels row (remaining) -->
+    <!-- Root grid: single row - panels fill entire window -->
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="0.18*" />  <!-- Timer zone: 18% of height -->
-            <RowDefinition Height="*" />      <!-- Panels: remaining 82% -->
-        </Grid.RowDefinitions>
-
-        <!-- TIMER - centered, scales with row height -->
-        <Viewbox Grid.Row="0" Stretch="Uniform" StretchDirection="Both"
-                 HorizontalAlignment="Center" VerticalAlignment="Center"
-                 Margin="0,20,0,0">
-            <Border x:Name="TimerBlock"
-                    MinWidth="400"
-                    Background="{StaticResource TimerBgBrush}"
-                    CornerRadius="24"
-                    Padding="60,12">
-                <Border.Effect>
-                    <DropShadowEffect Color="#000000" Opacity="0.5" BlurRadius="20" ShadowDepth="4" />
-                </Border.Effect>
-                <TextBlock x:Name="DisplayTimer"
-                           Text="{Binding TimerDisplay, FallbackValue=03:00}"
-                           FontSize="110"
-                           FontWeight="800"
-                           Foreground="{StaticResource TextOnColorBrush}"
-                           FontFamily="{StaticResource FontMono}"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
-                           FontStretch="UltraExpanded" />
-            </Border>
-        </Viewbox>
-
-        <!-- PANELS ROW - full width, 50/50 split -->
-        <Grid Grid.Row="1">
+        <!-- PANELS - full window height, 50/50 split -->
+        <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
@@ -139,5 +110,29 @@
                 </Grid>
             </Border>
         </Grid>
+
+        <!-- TIMER - overlay at top center, scales with window -->
+        <Viewbox VerticalAlignment="Top" HorizontalAlignment="Center"
+                 Margin="0,20,0,0" Panel.ZIndex="10"
+                 Stretch="Uniform" StretchDirection="Both">
+            <Border x:Name="TimerBlock"
+                    MinWidth="400"
+                    Background="{StaticResource TimerBgBrush}"
+                    CornerRadius="24"
+                    Padding="60,12">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000" Opacity="0.5" BlurRadius="20" ShadowDepth="4" />
+                </Border.Effect>
+                <TextBlock x:Name="DisplayTimer"
+                           Text="{Binding TimerDisplay, FallbackValue=03:00}"
+                           FontSize="110"
+                           FontWeight="800"
+                           Foreground="{StaticResource TextOnColorBrush}"
+                           FontFamily="{StaticResource FontMono}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontStretch="UltraExpanded" />
+            </Border>
+        </Viewbox>
     </Grid>
 </Window>
